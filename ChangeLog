@@ -458,3 +458,7 @@
 	* 1.41:
 		+ replace CHMApp::getAppPath() with
 		wxStandardPaths::GetExecutablePath.
+		+ fixed an integer overflow in the bundled CHMLIB
+		(CVE-2025-48172).
+		+ added more bounds and sanity checks in the bundled CHMLIB
+		LZX decompression code.

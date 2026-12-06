@@ -58,6 +58,7 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include <limits.h>
 #ifdef CHM_DEBUG
 #include <stdio.h>
 #endif
@@ -572,6 +573,11 @@ static int _unmarshal_lzxc_reset_table(unsigned char **pData,
     if (dest->version != 2)
         return 0;
 
+    if (dest->uncompressed_len > INT_MAX || dest->compressed_len > INT_MAX)
+        return 0;
+    if (dest->block_len == 0 || dest->block_len > INT_MAX)
+        return 0;
+
     return 1;
 }
 
@@ -615,7 +621,8 @@ static int _unmarshal_lzxc_control_data(unsigned char **pData,
         dest->resetInterval *= 0x8000;
         dest->windowSize *= 0x8000;
     }
-    if (dest->windowSize == 0  ||  dest->resetInterval == 0)
+    if (dest->windowSize == 0  ||  dest->resetInterval == 0  ||
+        dest->windowsPerReset == 0)
         return 0;
 
     /* for now, only support resetInterval a multiple of windowSize/2 */
@@ -942,21 +949,23 @@ struct chmFile *chm_open(const char *filename)
         {
             newHandle->compression_enabled = 0;
         }
-
-        newHandle->window_size = ctlData.windowSize;
-        newHandle->reset_interval = ctlData.resetInterval;
+        else
+        {
+            newHandle->window_size = ctlData.windowSize;
+            newHandle->reset_interval = ctlData.resetInterval;
 
 /* Jed, Mon Jun 28: Experimentally, it appears that the reset block count */
 /*       must be multiplied by this formerly unknown ctrl data field in   */
 /*       order to decompress some files.                                  */
 #if 0
-        newHandle->reset_blkcount = newHandle->reset_interval /
-                    (newHandle->window_size / 2);
+            newHandle->reset_blkcount = newHandle->reset_interval /
+                        (newHandle->window_size / 2);
 #else
-        newHandle->reset_blkcount = newHandle->reset_interval    /
-                                    (newHandle->window_size / 2) *
-                                    ctlData.windowsPerReset;
+            newHandle->reset_blkcount = newHandle->reset_interval    /
+                                        (newHandle->window_size / 2) *
+                                        ctlData.windowsPerReset;
 #endif
+        }
     }
 
     /* initialize cache */
@@ -1387,7 +1396,7 @@ static Int64 _chm_decompress_block(struct chmFile *h,
                                    UInt64 block,
                                    UChar **ubuffer)
 {
-    UChar *cbuffer = malloc(((unsigned int)h->reset_table.block_len + 6144));
+    UChar *cbuffer;
     UInt64 cmpStart;                                    /* compressed start  */
     Int64 cmpLen;                                       /* compressed len    */
     int indexSlot;                                      /* cache index slot  */
@@ -1395,6 +1404,10 @@ static Int64 _chm_decompress_block(struct chmFile *h,
     UInt32 blockAlign = (UInt32)(block % h->reset_blkcount); /* reset intvl. aln. */
     UInt32 i;                                           /* local loop index  */
 
+    if (h->reset_table.block_len > INT_MAX)
+        return -1;
+
+    cbuffer = malloc((size_t)h->reset_table.block_len + 6144);
     if (cbuffer == NULL)
         return -1;
 
@@ -1484,6 +1497,8 @@ static Int64 _chm_decompress_block(struct chmFile *h,
     fprintf(stderr, "Decompressing block #%4d (REAL )\n", block);
 #endif
     if (! _chm_get_cmpblock_bounds(h, block, &cmpStart, &cmpLen)          ||
+        cmpLen < 0                                                        ||
+        cmpLen > (Int64)h->reset_table.block_len + 6144                   ||
         _chm_fetch_bytes(h, cbuffer, cmpStart, cmpLen) != cmpLen          ||
         LZXdecompress(h->lzx_state, cbuffer, lbuffer, (int)cmpLen,
                       (int)h->reset_table.block_len) != DECR_OK)

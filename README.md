@@ -9,7 +9,7 @@ UNIX CHM viewer.
 ## Prerequisites
 
 In order to be able to compile the code you need to have wxWidgets and
-CHMLIB installed.
+libmspack installed.
 
 Get the GTK+ version (also known as wxGTK). xCHM currently compiles
 with all flavours of wxWidgets, but only works well and looks truly
@@ -47,7 +47,7 @@ and start your session.
 ## Built with
 
 * [wxWidgets](http://www.wxwidgets.org) - GUI
-* [CHMLIB](http://www.jedrea.com/chmlib/) - CHM access logic
+* [libmspack](https://www.cabextract.org.uk/libmspack/) - CHM access logic
 
 ## Generating documentation
 

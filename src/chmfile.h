@@ -24,12 +24,8 @@
 #include <config.h>
 #endif
 
+#include "chmarchive.h"
 #include <cstdint>
-#ifdef ENABLE_BUILTIN_CHMLIB
-#include "xchm_chm_lib.h"
-#else
-#include <chm_lib.h>
-#endif
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -49,7 +45,7 @@ using CHMSearchResults = std::unordered_map<wxString, wxString>;
 //! <int, string> hashmap for context ID mapping.
 using CHMIDMap = std::unordered_map<int, wxString>;
 
-//! C++ wrapper around CHMLIB. Concrete class.
+//! C++ wrapper around the libmspack based CHM access layer. Concrete class.
 class CHMFile {
     //! Helper. To avoid a large list of parameters in 'ProcessWLC', and slightly improve readability
     struct IndexSearchUnitsInfo {
@@ -186,7 +182,7 @@ public:
       \brief Looks up fileName in the archive.
       \param fileName The file name to look up in the archive, qualified with '/' standing for the root of the archive
       filesystem.
-      \param ui A pointer to CHMLIB specific data about the file. The parameter gets filled with useful data if the
+      \param ui A pointer to archive specific data about the file. The parameter gets filled with useful data if the
       lookup was succesful.
       \return true if the file exists in the archive, false otherwise.
      */
@@ -194,7 +190,7 @@ public:
 
     /*!
       \brief Retrieves an uncompressed chunk of a file in the .chm.
-      \param ui Pointer to a CHMLIB specific data structure obtained from a succesful call to ResolveObject().
+      \param ui Pointer to an archive specific data structure obtained from a succesful call to ResolveObject().
       \param buffer The buffer to place the chunk into.
       \param fileOffset Where does the chunk we want begin in the file?
       \param bufferSize The size of the buffer.

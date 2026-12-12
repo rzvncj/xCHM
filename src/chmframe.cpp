@@ -71,7 +71,7 @@ const wxChar* greeting = wxT(
     "<html><head><title>About</title></head><body><table border=0><tr><td align=\"left\">"
     "<img src=\"memory:logo.xpm\"></td><td align=\"left\">Hello, and welcome to <B>xCHM</B>, the UNIX CHM viewer."
     "<br><br><B>xCHM</B> has been written by Ra&#774;zvan Cojocaru. It is licensed under the "
-    "<TT>GPL</TT>.<br>It's based on Jed Wing's <a href=\"http://www.jedrea.com/chmlib/\">CHMLIB</a> and "
+    "<TT>GPL</TT>.<br>It's based on <a href=\"https://www.cabextract.org.uk/libmspack/\">libmspack</a> and "
     "<a href=\"http://www.wxwidgets.org\">wxWidgets</a>.<br><br></td></tr></table>"
     "<br>If you'd like to know more about CHM, go to <a href=\"http://www.nongnu.org/chmspec/latest/\">Pabs' CHM"
     " Specification page</a>.<br>Pabs has contributed time and knowledge to the development of <B>xCHM</B>, "
@@ -94,7 +94,7 @@ const wxChar* error_page = wxT("<html><body>Error loading CHM file!</body></html
 
 const wxChar* about_txt = wxT("xCHM v. " VERSION
                               "\nby Razvan Cojocaru <razvanc@mailbox.org>\n\n"
-                              "With thanks to Pabs. Based on Jed Wing's CHMLIB.\n"
+                              "With thanks to Pabs. Based on libmspack.\n"
                               "XMLRPC code for context sensitive help contributed by Eamon Millman. "
                               "<SPAN> tag support and contents tree icons contributed by Fritz Elfert. "
                               "Tabbed browsing support contributed by Cedric Boudinet. "

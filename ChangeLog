@@ -455,7 +455,7 @@
 		+ updated Polish translation.
 		+ fixed detection of non-ASCII contents tree characters.
 
-	* 1.41:
+	* 1.50:
 		+ replace CHMApp::getAppPath() with
 		wxStandardPaths::GetExecutablePath.
 		+ replaced the bundled CHMLIB with libmspack, which is now a

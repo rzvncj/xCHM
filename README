@@ -5,7 +5,7 @@
  * Prerequisites
 
  In order to be able to compile the code you need to have wxWidgets and
- CHMLIB installed. You can get wxWidgets from:
+ libmspack installed. You can get wxWidgets from:
 
  http://www.wxwidgets.org
 
@@ -14,9 +14,9 @@
  appealing with wxGTK, so I recommend against bothering to use it with
  anything else.
 
- You can get CHMLIB from:
+ You can get libmspack from:
 
- http://www.jedrea.com/chmlib/
+ https://www.cabextract.org.uk/libmspack/
 
  After you've installed the above you're ready for the next phase.
 

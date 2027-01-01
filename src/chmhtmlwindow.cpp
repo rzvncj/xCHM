@@ -1,5 +1,5 @@
 /*
-  Copyright (C) 2003 - 2026  Razvan Cojocaru <razvanc@mailbox.org>
+  Copyright (C) 2003 - 2027  Razvan Cojocaru <razvanc@mailbox.org>
   Mac OS specific patches contributed by Chanler White
   <cawhite@nwrails.com>
   "Save link as" patch contributed by Joerg Wunsch

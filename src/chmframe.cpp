@@ -1,5 +1,5 @@
 /*
-  Copyright (C) 2003 - 2026  Razvan Cojocaru <razvanc@mailbox.org>
+  Copyright (C) 2003 - 2027  Razvan Cojocaru <razvanc@mailbox.org>
    XML-RPC/Context ID code contributed by Eamon Millman / PCI Geomatics
   <millman@pcigeomatics.com>
   Tree control icons code (and the icons) contributed by Fritz Elfert

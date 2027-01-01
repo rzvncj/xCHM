@@ -1,5 +1,5 @@
 /*
-  Copyright (C) 2003 - 2026  Razvan Cojocaru <razvanc@mailbox.org>
+  Copyright (C) 2003 - 2027  Razvan Cojocaru <razvanc@mailbox.org>
   Tabbed browsing support developed by Cedric Boudinet <bouced@gmx.fr>
   (this file originally written by Cedric Boudinet)
 

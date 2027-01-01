@@ -108,17 +108,19 @@ void HHCParser::handleTag(const std::string& tag)
             if (!_value.empty() && _value[0] != '/')
                 _value = "/" + _value;
 
-            auto name  = translateEncoding(CURRENT_CHAR_STRING(_name.c_str()), _enc);
+            auto name  = CURRENT_CHAR_STRING(_name.c_str());
             auto value = CURRENT_CHAR_STRING(_value.c_str());
 
-            // Entities are decoded last: translateEncoding() can't cope with the characters they may produce.
             if (_htmlChars) {
                 wxHtmlEntitiesParser entities;
 
+                // HHC Arabic labels use Latin-1 entities for bytes in the archive charset.
                 name       = entities.Parse(name);
                 value      = entities.Parse(value);
                 _htmlChars = false;
             }
+
+            name = translateEncoding(name, _enc);
 
             addToTree(name, value);
             addToList(name, value);

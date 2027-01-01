@@ -109,9 +109,6 @@ constexpr uint32_t LANG_MONGOLIAN {0x50};
 constexpr uint32_t LANG_GALICIAN {0x56};
 #endif
 
-#define FIXENDIAN16(x) (x = wxUINT16_SWAP_ON_BE(x))
-#define FIXENDIAN32(x) (x = wxUINT32_SWAP_ON_BE(x))
-
 inline uint16_t UINT16_FROM_ARRAY(const unsigned char* x)
 {
     return x[0] | (static_cast<uint16_t>(x[1]) << 8);
@@ -123,7 +120,6 @@ inline uint32_t UINT32_FROM_ARRAY(const unsigned char* x)
 }
 
 #define INT32ARRAY(x) static_cast<int32_t>(UINT32_FROM_ARRAY(x))
-#define INT16ARRAY(x) static_cast<int16_t>(UINT16_FROM_ARRAY(x))
 
 inline uint64_t be_encint(unsigned char* buffer, size_t& length)
 {

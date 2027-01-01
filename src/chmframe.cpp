@@ -35,6 +35,8 @@
 #include <wx/artprov.h>
 #include <wx/bitmap.h>
 #include <wx/busyinfo.h>
+#include <wx/clntdata.h>
+#include <wx/filename.h>
 #include <wx/filesys.h>
 #include <wx/fs_mem.h>
 #include <wx/imaglist.h>
@@ -223,7 +225,7 @@ void CHMFrame::OnOpen(wxCommandEvent&)
     if (selection.IsEmpty())
         return;
 
-    _openPath = selection.BeforeLast(wxT('/'));
+    _openPath = wxFileName(selection).GetPath();
 
     if (!LoadCHM(selection))
         wxMessageBox(_("Could not open file") + " " + selection, _("Error"), wxOK | wxCENTRE | wxICON_ERROR, this);
@@ -389,7 +391,7 @@ void CHMFrame::OnAddBookmark(wxCommandEvent&)
     if (!data || (data->_url).IsEmpty())
         return;
 
-    _cb->Append(title, new wxString(data->_url));
+    _cb->Append(title, new wxStringClientData(data->_url));
 
     _bookmarkSel = false;
     _cb->SetSelection(_cb->GetCount() - 1);
@@ -417,14 +419,9 @@ void CHMFrame::OnBookmarkSel(wxCommandEvent& event)
     if (!_bookmarkSel)
         return;
 
-    wxString* url = reinterpret_cast<wxString*>(
-#ifdef __WXGTK__
-        _cb->GetClientData(event.GetSelection()));
-#else
-        _cb->wxItemContainer::GetClientData(event.GetSelection()));
-#endif
+    auto data = static_cast<wxStringClientData*>(_cb->GetClientObject(event.GetSelection()));
 
-    if (!url || url->IsEmpty())
+    if (!data || data->GetData().IsEmpty())
         return;
 
     auto chmf = CHMInputStream::GetCache();
@@ -432,7 +429,7 @@ void CHMFrame::OnBookmarkSel(wxCommandEvent& event)
     if (!chmf)
         return;
 
-    _nbhtml->LoadPageInCurrentView(wxT("file:") + chmf->ArchiveName() + wxT("#xchm:/") + *url);
+    _nbhtml->LoadPageInCurrentView(wxT("file:") + chmf->ArchiveName() + wxT("#xchm:/") + data->GetData());
 }
 
 void CHMFrame::OnSelectionChanged(wxTreeEvent& event)
@@ -786,7 +783,7 @@ void CHMFrame::LoadBookmarks()
             config.Read(wxString::Format(format1, i), &title);
             config.Read(wxString::Format(format2, i), &url);
 
-            _cb->Append(title, new wxString(url));
+            _cb->Append(title, new wxStringClientData(url));
         }
     }
 }
@@ -821,17 +818,12 @@ void CHMFrame::SaveBookmarks()
     auto format2 = wxT("bookmark_%u_url");
 
     for (auto i = 0U; i < noEntries; ++i) {
-        auto url = reinterpret_cast<wxString*>(
-#ifdef __WXGTK__
-            _cb->GetClientData(i));
-#else
-            _cb->wxItemContainer::GetClientData(i));
-#endif
+        auto data = static_cast<wxStringClientData*>(_cb->GetClientObject(i));
 
         config.Write(wxString::Format(format1, i), _cb->GetString(i));
 
-        if (url)
-            config.Write(wxString::Format(format2, i), *url);
+        if (data)
+            config.Write(wxString::Format(format2, i), data->GetData());
     }
 }
 

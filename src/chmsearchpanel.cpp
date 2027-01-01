@@ -30,6 +30,13 @@
 #include <wx/utils.h>
 #include <wx/wx.h>
 
+namespace {
+
+// Characters that separate search terms; the punctuation ones are never part of an indexed word.
+const wxString SEARCH_DELIMITERS {wxT(" \t\r\n+-#@^&%")};
+
+} // namespace
+
 CHMSearchPanel::CHMSearchPanel(wxWindow* parent, wxTreeCtrl* topics, CHMHtmlNotebook* nbhtml)
     : wxPanel(parent), _tcl(topics)
 {
@@ -75,8 +82,7 @@ void CHMSearchPanel::OnSearch(wxCommandEvent&)
 
     _results->Reset();
 
-    auto     sr = _text->GetLineText(0);
-    wxString word;
+    auto sr = _text->GetLineText(0);
 
     if (sr.IsEmpty())
         return;
@@ -88,28 +94,12 @@ void CHMSearchPanel::OnSearch(wxCommandEvent&)
 
     sr.MakeLower();
 
-    auto srLen = sr.length();
+    wxStringTokenizer tkz(sr, SEARCH_DELIMITERS, wxTOKEN_STRTOK);
 
-    for (size_t i = 0; i < srLen; ++i)
-        switch (static_cast<wxChar>(sr[i])) {
-        case wxT('+'):
-        case wxT('-'):
-        case wxT('#'):
-        case wxT('@'):
-        case wxT('^'):
-        case wxT('&'):
-        case wxT('%'):
-            sr[i] = wxT(' ');
-            break;
-        default:
-            break;
-        }
+    if (!tkz.HasMoreTokens())
+        return;
 
-    wxStringTokenizer tkz(sr, wxT(" \t\r\n"));
-
-    while (word.IsEmpty())
-        if (tkz.HasMoreTokens())
-            word = tkz.GetNextToken();
+    auto word = tkz.GetNextToken();
 
     CHMSearchResults h1;
     chmf->IndexSearch(word, !_partial->IsChecked(), _titles->IsChecked(), h1);
@@ -179,7 +169,7 @@ bool CHMSearchPanel::TitleSearch(const wxString& title, const wxString& text, bo
     ncTitle.MakeLower();
     ncText.MakeLower();
 
-    wxStringTokenizer     textTokenizer(ncText), titleTokenizer(ncTitle);
+    wxStringTokenizer     textTokenizer(ncText, SEARCH_DELIMITERS, wxTOKEN_STRTOK), titleTokenizer(ncTitle);
     std::vector<wxString> titleTokens;
 
     if (wholeWords)

@@ -68,34 +68,27 @@ private:
     //! Add the information to the index list.
     void addToList(const wxString& name, const wxString& value);
 
-    //! Replace special HTML strings with correct code.
-    wxString replaceHTMLChars(const wxString& input);
-
-    //! HTML code for given name (if available)
-    unsigned getHTMLCode(const wxString& name);
-
 public:
-    //! Prevent copying, we have an unique_ptr<> member
+    //! Prevent copying, a parser is tied to the tree/list it fills
     HHCParser(const HHCParser&) = delete;
 
-    //! Prevent copying, we have an unique_ptr<> member
+    //! Prevent copying, a parser is tied to the tree/list it fills
     HHCParser& operator=(const HHCParser&) = delete;
 
 private:
-    int                       _level {0};
-    bool                      _inquote {false};
-    bool                      _intag {false};
-    bool                      _inobject {false};
-    std::string               _tag;
-    std::string               _name;
-    std::string               _value;
-    wxTreeCtrl*               _tree;
-    CHMListCtrl*              _list;
-    wxTreeItemId              _parents[TREE_BUF_SIZE] {};
-    wxFontEncoding            _enc;
-    int                       _counter {0};
-    std::unique_ptr<wxCSConv> _cvPtr;
-    bool                      _htmlChars {false};
+    int            _level {0};
+    bool           _inquote {false};
+    bool           _intag {false};
+    bool           _inobject {false};
+    std::string    _tag;
+    std::string    _name;
+    std::string    _value;
+    wxTreeCtrl*    _tree;
+    CHMListCtrl*   _list;
+    wxTreeItemId   _parents[TREE_BUF_SIZE] {};
+    wxFontEncoding _enc;
+    int            _counter {0};
+    bool           _htmlChars {false};
 };
 
 #endif // __HHCPARSER_H_

@@ -68,12 +68,12 @@ void CHMFindDialog::OnFind(wxCommandEvent&)
     if (sr.IsEmpty())
         return;
 
-    wxStringTokenizer tkz(sr, wxT(" \t\r\n"));
-    wxString          word;
+    wxStringTokenizer tkz(sr, wxT(" \t\r\n"), wxTOKEN_STRTOK);
 
-    while (word.IsEmpty())
-        if (tkz.HasMoreTokens())
-            word = tkz.GetNextToken();
+    if (!tkz.HasMoreTokens())
+        return;
+
+    auto word = tkz.GetNextToken();
 
     if (!_case->IsChecked())
         word.MakeLower();

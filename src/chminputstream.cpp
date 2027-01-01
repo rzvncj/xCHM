@@ -18,6 +18,7 @@
 */
 
 #include <chminputstream.h>
+#include <wx/filename.h>
 
 /*----------------------------------------------------------------------
  * class CHMInputStream static members
@@ -45,7 +46,7 @@ CHMInputStream::CHMInputStream(const wxString& archive, const wxString& file)
     auto filename = file;
 
     if (!archive.IsEmpty())
-        _path = archive.BeforeLast(wxT('/')) + wxT("/");
+        _path = wxFileName(archive).GetPathWithSep();
 
     // Maybe the cached chmFile* isn't valid anymore, or maybe there is no chached chmFile* yet.
     if (!archive.IsEmpty() && !Init(archive)) {

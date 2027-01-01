@@ -312,19 +312,12 @@ void CHMHtmlWindow::OnSaveLinkAs(wxCommandEvent&)
                                    wxFD_SAVE | wxFD_OVERWRITE_PROMPT, this);
 
     if (!filename.empty()) {
-        auto               s = f->GetStream();
         wxFileOutputStream out(filename);
 
         if (!out.IsOk())
             wxMessageBox(_("Error creating file ") + filename, _("Error"), wxOK, this);
         else {
-            char buffer[4096];
-
-            while (!s->Eof()) {
-                s->Read(buffer, sizeof(buffer));
-                auto nbytes = s->LastRead();
-                out.Write(static_cast<void*>(buffer), nbytes);
-            }
+            out.Write(*f->GetStream());
 
             wxMessageBox(_("Saved file ") + filename, _("Success"), wxOK, this);
         }

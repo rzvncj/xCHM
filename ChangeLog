@@ -467,3 +467,8 @@
 		CHMs with a damaged or non-standard index still work.
 
 	* 1.51:
+		+ replaced hand-rolled code with wxWidgets facilities: HTML
+		entities in contents/index files are decoded with
+		wxHtmlEntitiesParser (numeric entities now work too), bookmarks
+		use wxStringClientData, and paths use wxFileName.
+		+ fixed a hang when the search or find text had no usable word.

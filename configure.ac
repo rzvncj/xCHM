@@ -1,4 +1,4 @@
-AC_INIT([xchm],[1.50])
+AC_INIT([xchm],[1.51])
 AC_CONFIG_SRCDIR(src/chmfile.cpp)
 AC_CONFIG_HEADERS(config.h)
 

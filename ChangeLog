@@ -462,3 +462,8 @@
 		build requirement. This removes the old LZX decoder, which could
 		read outside its window on crafted files. The
 		--enable-builtin-chmlib configure option is gone.
+		+ object lookup tries libmspack's fast_find() first and falls back
+		to scanning the directory chunks only for what it can't find, so
+		CHMs with a damaged or non-standard index still work.
+
+	* 1.51:
